@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Roblox Scripts Collection</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    background: linear-gradient(135deg, #0c0c0c, #1a1a2e, #16213e);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    min-height: 100vh;
+  }
+  
+  .header {
+    text-align: center;
+    margin-bottom: 30px;
+    width: 100%;
+  }
+  
+  .header h1 {
+    font-size: 2.8rem;
+    background: linear-gradient(90deg, #8a2be2, #ff00ff, #00ffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+    margin-bottom: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  
+  .header p {
+    color: #aaa;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 15px;
+  }
+  
+  .tiktok-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(90deg, #000000, #333333);
+    color: #00f2ea;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 1px solid #00f2ea;
+    box-shadow: 0 0 10px rgba(0, 242, 234, 0.3);
+  }
+  
+  .tiktok-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0, 242, 234, 0.5);
+    background: linear-gradient(90deg, #333333, #000000);
+  }
+  
+  .tiktok-link::before {
+    content: '🎵';
+    font-size: 18px;
+  }
+  
+  .search-container {
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 30px;
+    position: relative;
+  }
+  
+  .search-box {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    background: rgba(30, 30, 46, 0.8);
+    color: #fff;
+    box-shadow: 0 0 25px rgba(138, 43, 226, 0.4);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+  
+  .search-box:focus {
+    box-shadow: 0 0 35px rgba(138, 43, 226, 0.7), inset 0 0 15px rgba(138, 43, 226, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  .search-box::placeholder {
+    color: #aaa;
+  }
+  
+  .scripts-container {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .script-box-container {
+    background: linear-gradient(145deg, rgba(25, 25, 45, 0.9), rgba(15, 15, 30, 0.9));
+    border-radius: 15px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(138, 43, 226, 0.3);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .script-box-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #8a2be2, #ff00ff, #00ffff);
+  }
+  
+  .script-box-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(138, 43, 226, 0.4);
+    border-color: rgba(138, 43, 226, 0.6);
+  }
+  
+  .script-title {
+    font-size: 22px;
+    color: #bf57ff;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(191, 87, 255, 0.7);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .script-title::before {
+    content: '▶';
+    margin-right: 10px;
+    font-size: 16px;
+    color: #00ffff;
+  }
+  
+  .script-code {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 15px;
+    color: #7cfc00;
+    background: rgba(20, 20, 35, 0.8);
+    padding: 15px;
+    border-radius: 10px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.5;
+    border: 1px solid rgba(138, 43, 226, 0.2);
+    max-height: 150px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+  }
+  
+  .script-code::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .script-code::-webkit-scrollbar-track {
+    background: rgba(30, 30, 46, 0.5);
+    border-radius: 4px;
+  }
+  
+  .script-code::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #8a2be2, #ff00ff);
+    border-radius: 4px;
+  }
+  
+  .button-copy {
+    padding: 12px 25px;
+    background: linear-gradient(90deg, #8a2be2, #ff00ff);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
+  }
+  
+  .button-copy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(138, 43, 226, 0.6);
+    background: linear-gradient(90deg, #9a3bf2, #ff10ff);
+  }
+  
+  .button-copy:active {
+    transform: translateY(1px);
+  }
+  
+  .button-copy::before {
+    content: '📋';
+    font-size: 18px;
+  }
+  
+  .footer {
+    margin-top: 40px;
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+  }
+  
+  .social-link {
+    color: #aaa;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .social-link:hover {
+    color: #00f2ea;
+  }
+  
+  @media (max-width: 768px) {
+    .header h1 {
+      font-size: 2.2rem;
+    }
+    
+    .search-container {
+      max-width: 90%;
+    }
+    
+    .scripts-container {
+      max-width: 95%;
+    }
+    
+    .script-code {
+      font-size: 14px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .header h1 {
+      font-size: 1.8rem;
+    }
+    
+    .script-title {
+      font-size: 18px;
+    }
+    
+    .button-copy {
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+    
+    .social-links {
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Roblox Scripts Collection</h1>
+  <p>Найдите и скопируйте нужные скрипты для Roblox</p>
+  <a href="https://www.tiktok.com/@tglowliteonion1" target="_blank" class="tiktok-link">
+    @tglowliteonion1
+  </a>
+</div>
+
+<div class="search-container">
+  <input type="text" id="searchInput" class="search-box" placeholder="Поиск скриптов по названию..." />
+</div>
+-н5 чіта1 код сы́н шлюхи
+<div class="scripts-container">
+  <!-- Первый скрипт -->
+  <div class="script-box-container" data-name="infinite yield">
+    <div class="script-title">Infinite Yield</div>
+    <div class="script-code" id="code1">
+loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+    </div>
+    <button class="button-copy" data-copy="code1">Копировать скрипт</button>
+  </div>
+
+  <!-- Второй скрипт -->
+  <div class="script-box-container" data-name="Nam">
+    <div class="script-title">Nameless Hub</div>
+    <div class="script-code" id="code2">
+loadstring(game:HttpGet("https://raw.githubusercontent.com/ily123950/Vulkan/refs/heads/main/Tr"))()
+    </div>
+    <button class="button-copy" data-copy="code2">Копировать скрипт</button>
+  </div>
+
+  <!-- Третий скрипт -->
+  <div class="script-box-container" data-name="Lemon Hub">
+    <div class="script-title">Lemon Hub</div>
+    <div class="script-code" id="code3">
+loadstring(game:HttpGet("https://api.luarmor.net/files/v3/loaders/c4281c3937ebd537cb9e860182e41141.lua"))()
+    </div>
+    <button class="button-copy" data-copy="code3">Копировать скрипт</button>
+  </div>
+
+  <!-- Четвёртый скрипт -->
+  <div class="script-box-container" data-name="Miranda Hub">
+    <div class="script-title">Miranda Hub</div>
+    <div class="script-code" id="code4">
+loadstring(game:HttpGet("https://pastefy.app/JJVhs3rK/raw"))()
+    </div>
+    <button class="button-copy" data-copy="code4">Копировать скрипт</button>
+  </div>
+
+  <!-- Пятый скрипт -->
+  <div class="script-box-container" data-name="Lennon Hub">
+    <div class="script-title">Lennon Hub</div>
+    <div class="script-code" id="code5">
+loadstring(game:HttpGet("https://pastefy.app/MJw2J4T6/raw"))()
+    </div>
+    <button class="button-copy" data-copy="code5">Копировать скрипт</button>
+  </div>
+
+  <!-- Шестой скрипт -->
+  <div class="script-box-container" data-name="Chilli Hub (Mobile Pathed) ">
+    <div class="script-title">Chilli Hub (Mobile Pathed)</div>
+    <div class="script-code" id="code6">
+loadstring(game:HttpGet("https://raw.githubusercontent.com/tienkahan1/spicy/main/Chilli.lua"))()
+    </div>
+    <button class="button-copy" data-copy="code6">Копировать скрипт</button>
+  </div>
+</div>
+
+<div class="footer">
+  <p>Roblox Scripts Collection © 2025-2026 | Используйте скрипты ответственно</p>
+  <div class="social-links">
+    <a href="https://www.tiktok.com/@tglowliteonion1" target="_blank" class="social-link">
+      TikTok: @tglowliteonion1
+    </a>
+  </div>
+</div>
+
+<script>
+  // Копирование кода с улучшенной анимацией
+  document.querySelectorAll('.button-copy').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const codeId = this.getAttribute('data-copy');
+      const codeText = document.getElementById(codeId).innerText.trim();
+      
+      // Сохраняем оригинальный текст кнопки
+      const originalText = this.innerHTML;
+      
+      navigator.clipboard.writeText(codeText).then(() => {
+        // Визуальная обратная связь
+        this.innerHTML = '✓ Скопировано!';
+        this.style.background = 'linear-gradient(90deg, #4CAF50, #45a049)';
+        
+        setTimeout(() => {
+          this.innerHTML = originalText;
+          this.style.background = 'linear-gradient(90deg, #8a2be2, #ff00ff)';
+        }, 2000);
+      }).catch(() => {
+        // Fallback для старых браузеров
+        const textarea = document.createElement("textarea");
+        textarea.value = codeText;
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        
+        try {
+          document.execCommand('copy');
+          // Визуальная обратная связь
+          this.innerHTML = '✓ Скопировано!';
+          this.style.background = 'linear-gradient(90deg, #4CAF50, #45a049)';
+          
+          setTimeout(() => {
+            this.innerHTML = originalText;
+            this.style.background = 'linear-gradient(90deg, #8a2be2, #ff00ff)';
+          }, 2000);
+        } catch {
+          alert('Ошибка копирования. Пожалуйста, скопируйте код вручную.');
+        }
+        document.body.removeChild(textarea);
+      });
+    });
+  });
+
+  // Поиск по названию с улучшенной функциональностью
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', function() {
+    const filter = this.value.toLowerCase().trim();
+    const scriptContainers = document.querySelectorAll('.script-box-container');
+    let visibleCount = 0;
+    
+    scriptContainers.forEach(container => {
+      const name = container.getAttribute('data-name').toLowerCase();
+      
+      if (name.includes(filter)) {
+        container.style.display = '';
+        visibleCount++;
+        
+        // Подсветка совпадений в названии
+        const title = container.querySelector('.script-title');
+        const originalText = title.textContent;
+        const regex = new RegExp(filter, 'gi');
+        const highlightedText = originalText.replace(regex, match => `<span style="background: rgba(0, 255, 255, 0.3); padding: 2px 4px; border-radius: 4px;">${match}</span>`);
+        title.innerHTML = highlightedText;
+      } else {
+        container.style.display = 'none';
+      }
+    });
+    
+    // Показать сообщение, если ничего не найдено
+    const existingMessage = document.getElementById('noResults');
+    if (visibleCount === 0 && filter !== '') {
+      if (!existingMessage) {
+        const noResults = document.createElement('div');
+        noResults.id = 'noResults';
+        noResults.textContent = 'Скрипты не найдены. Попробуйте другой запрос.';
+        noResults.style.textAlign = 'center';
+        noResults.style.color = '#ff6b6b';
+        noResults.style.padding = '20px';
+        noResults.style.fontSize = '18px';
+        document.querySelector('.scripts-container').appendChild(noResults);
+      }
+    } else if (existingMessage) {
+      existingMessage.remove();
+    }
+  });
+
+  // Фокус на поиске при загрузке страницы
+  window.addEventListener('load', function() {
+    searchInput.focus();
+  });
+</script>
+
+</body>
+</html>
